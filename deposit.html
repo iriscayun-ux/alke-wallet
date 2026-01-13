@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Wallet - Depositar</title>
+
+  <!-- Bootstrap -->
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container wallet-container text-center">
+
+  <h2 class="mb-4">Depositar</h2>
+
+  <div class="form-group text-left">
+    <label>Monto a depositar</label>
+    <input type="number" id="monto" class="form-control" placeholder="$">
+  </div>
+
+  <button id="btnDepositar" class="btn btn-success btn-block mb-2">
+
+    Realizar Depósito
+  </button>
+
+  <a href="menu.html" class="btn btn-secondary btn-block">
+    Volver al Menú
+  </a>
+
+</div>
+
+<script>
+  function depositar() {
+    const monto = Number(document.getElementById("monto").value);
+
+    if (monto <= 0) {
+      alert("Ingresa un monto válido");
+      return;
+    }
+
+    let saldo = Number(localStorage.getItem("saldo"));
+    saldo += monto;
+
+    localStorage.setItem("saldo", saldo);
+
+    // Guardar movimiento
+    let movimientos = JSON.parse(localStorage.getItem("movimientos")) || [];
+
+    movimientos.unshift({
+      tipo: "Depósito",
+      detalle: "Depósito en cuenta",
+      monto: monto,
+      fecha: new Date().toLocaleString()
+    });
+
+    localStorage.setItem("movimientos", JSON.stringify(movimientos));
+
+    alert("Depósito realizado con éxito");
+    window.location.href = "menu.html";
+  }
+</script>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<script>
+$(document).ready(function(){
+  $("#btnDepositar").click(function(){
+    depositar();
+  });
+});
+</script>
+
+</body>
+</html>

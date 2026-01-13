@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Wallet - Menú Principal</title>
+
+  <!-- Bootstrap -->
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Protección de sesión -->
+<script>
+  if (!localStorage.getItem("usuarioLogeado")) {
+    window.location.href = "login.html";
+  }
+</script>
+
+<div class="container wallet-container text-center">
+  
+  <h2 class="mb-4">Menú Principal</h2>
+
+  <!-- Usuario -->
+  <p class="text-muted mb-2" id="usuarioEmail"></p>
+
+  <!-- Saldo -->
+  <div class="saldo-box mb-4">
+    <p class="mb-1">Saldo disponible</p>
+    <h3 id="saldo">$0</h3>
+  </div>
+
+  <!-- Botones -->
+  <a href="deposit.html" class="btn btn-success btn-block menu-btn">
+    Depositar
+  </a>
+
+  <a href="withdraw.html" class="btn btn-danger btn-block menu-btn">
+    Retirar Dinero
+  </a>
+
+  <a href="sendmoney.html" class="btn btn-warning btn-block menu-btn">
+    Enviar Dinero
+  </a>
+
+  <a href="transactions.html" class="btn btn-secondary btn-block menu-btn">
+    Últimos Movimientos
+  </a>
+
+  <!-- Cerrar sesión -->
+  <button id="btnLogout" class="btn btn-outline-dark btn-block mt-3">
+    Cerrar sesión
+  </button>
+
+</div>
+
+<!-- jQuery -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<script>
+  // Inicializar saldo si no existe
+  if (localStorage.getItem("saldo") === null) {
+    localStorage.setItem("saldo", 60000);
+  }
+
+  // Mostrar saldo
+  const saldo = Number(localStorage.getItem("saldo"));
+  $("#saldo").text("$" + saldo.toLocaleString());
+
+  // Mostrar usuario
+  const usuario = localStorage.getItem("usuarioLogeado");
+  $("#usuarioEmail").text("Usuario: " + usuario);
+
+  // Animación saldo
+  $("#saldo").hide().fadeIn(1500);
+
+  // Cerrar sesión
+  $("#btnLogout").click(function(){
+    localStorage.removeItem("usuarioLogeado");
+    window.location.href = "login.html";
+  });
+</script>
+
+</body>
+</html>

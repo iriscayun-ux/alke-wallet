@@ -1,0 +1,73 @@
+/* ====== ESTILO GENERAL ====== */
+body {
+  background: linear-gradient(135deg, #1d2671, #c33764);
+  min-height: 100vh;
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+}
+
+/* ====== CONTENEDOR PRINCIPAL ====== */
+.wallet-container {
+  background: #ffffff;
+  margin-top: 60px;
+  padding: 30px;
+  border-radius: 15px;
+  max-width: 420px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+}
+
+/* ====== TITULOS ====== */
+h2 {
+  font-weight: 700;
+  color: #333;
+}
+
+/* ====== SALDO ====== */
+.saldo-box {
+  background: #f4f6f9;
+  border-radius: 12px;
+  padding: 15px;
+}
+
+.saldo-box p {
+  color: #666;
+  margin-bottom: 5px;
+}
+
+.saldo-box h3 {
+  color: #28a745;
+  font-weight: bold;
+}
+
+/* ====== BOTONES ====== */
+.menu-btn {
+  margin-bottom: 12px;
+  font-size: 1.1rem;
+  padding: 12px;
+  border-radius: 10px;
+}
+
+.btn {
+  border-radius: 10px;
+}
+
+/* ====== INPUTS ====== */
+.form-control {
+  border-radius: 8px;
+  padding: 10px;
+}
+
+/* ====== LISTA MOVIMIENTOS ====== */
+.list-group-item {
+  border-radius: 10px;
+  margin-bottom: 8px;
+}
+
+/* ====== RESPONSIVE ====== */
+@media (max-width: 576px) {
+  .wallet-container {
+    margin-top: 30px;
+    padding: 20px;
+  }
+}
+
+

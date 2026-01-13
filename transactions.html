@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  
+  <meta charset="UTF-8">
+
+  <title>Wallet - Últimos Movimientos</title>
+
+  <!-- Bootstrap  -->
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- Contenedor principal -->
+<div class="container wallet-container">
+
+  <!-- Título de la sección -->
+  <h2 class="text-center mb-4">Últimos Movimientos</h2>
+
+  <!-- Lista donde se cargarán los movimientos -->
+  <ul class="list-group mb-3" id="listaMovimientos"></ul>
+
+  <!-- Botón para volver al menú principal -->
+  <a href="menu.html" class="btn btn-secondary btn-block">
+    Volver al Menú Principal
+  </a>
+</div>
+
+<script>
+  // Se obtiene la lista donde se mostrarán los movimientos
+  const lista = document.getElementById("listaMovimientos");
+
+  // Se obtienen los movimientos guardados en localStorage
+  const movimientos = JSON.parse(localStorage.getItem("movimientos")) || [];
+
+  // Si no hay movimientos registrados
+  if (movimientos.length === 0) {
+
+    // Se muestra un mensaje indicando que no hay movimientos
+    lista.innerHTML = `<li class="list-group-item text-center">
+      No hay movimientos registrados
+    </li>`;
+
+  } else {
+
+    // Se recorren los movimientos y se muestran en pantalla
+    movimientos.forEach(mov => {
+
+      // Se crea un elemento de lista por cada movimiento
+      const item = document.createElement("li");
+      item.className = "list-group-item";
+
+      // Contenido del movimiento
+      item.innerHTML = `
+        <strong>${mov.tipo}</strong><br>
+        ${mov.detalle}<br>
+        <small>${mov.fecha}</small>
+        <span class="float-right text-danger">
+          -$${mov.monto.toLocaleString()}
+        </span>
+      `;
+
+      // Se agrega el movimiento a la lista
+      lista.appendChild(item);
+    });
+  }
+</script>
+
+<!-- Librería jQuery -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<script>
+  // Cuando la página termina de cargar
+  $(document).ready(function(){
+
+    // Se ocultan los movimientos y aparecen con una animación 
+    $(".list-group-item").hide().fadeIn(1200);
+
+  });
+</script>
+
+</body>
+</html>

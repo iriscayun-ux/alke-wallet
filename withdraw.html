@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Wallet - Retirar Dinero</title>
+
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container wallet-container text-center">
+  <h2 class="mb-4">Retirar Dinero</h2>
+
+  <div class="form-group text-left">
+    <label>Monto a retirar</label>
+    <input type="number" id="monto" class="form-control" placeholder="$">
+  </div>
+
+  <button class="btn btn-danger btn-block mb-2" id="btnRetirar">
+    Realizar Retiro
+  </button>
+
+  <a href="menu.html" class="btn btn-secondary btn-block">
+    Volver al Menú
+  </a>
+</div>
+
+<!-- jQuery -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<script>
+// Inicializar saldo si no existe
+if (localStorage.getItem("saldo") === null) {
+  localStorage.setItem("saldo", 60000);
+}
+
+function retirar() {
+  const monto = Number(document.getElementById("monto").value);
+  let saldo = Number(localStorage.getItem("saldo"));
+
+  if (monto <= 0) {
+    alert("Ingresa un monto válido");
+    return;
+  }
+
+  if (monto > saldo) {
+    alert("Saldo insuficiente");
+    return;
+  }
+
+  saldo -= monto;
+  localStorage.setItem("saldo", saldo);
+
+  let movimientos = JSON.parse(localStorage.getItem("movimientos"));
+  if (!movimientos) {
+    movimientos = [];
+  }
+
+  movimientos.unshift({
+    tipo: "Retiro",
+    detalle: "Retiro de dinero",
+    monto: monto,
+    fecha: new Date().toLocaleString()
+  });
+
+  localStorage.setItem("movimientos", JSON.stringify(movimientos));
+
+  alert("Retiro realizado con éxito");
+  window.location.href = "menu.html";
+}
+
+$(document).ready(function(){
+  $("#btnRetirar").click(function(){
+    retirar();
+  });
+});
+</script>
+
+</body>
+</html>

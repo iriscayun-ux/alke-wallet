@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Wallet - Enviar Dinero</title>
+
+  <!-- Bootstrap -->
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+
+  <!-- jQuery UI -->
+  <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container wallet-container">
+  <h2 class="text-center mb-4">Enviar Dinero</h2>
+
+  <!-- Buscador -->
+  <div class="form-group">
+    <label>Buscar contacto</label>
+    <input type="text" id="buscarContacto" class="form-control" placeholder="Escribe un nombre...">
+  </div>
+
+  <button id="btnNuevoContacto" class="btn btn-info btn-sm mb-3">
+    + Agregar nuevo contacto
+  </button>
+
+  <!-- Formulario contacto -->
+  <div id="formContacto" style="display:none">
+
+    <div class="form-group">
+      <label>Nombre</label>
+      <input type="text" id="nombre" class="form-control">
+    </div>
+
+    <div class="form-group">
+      <label>RUT</label>
+      <input type="text" id="rut" class="form-control">
+    </div>
+
+    <div class="form-group">
+      <label>Banco</label>
+      <input type="text" id="banco" class="form-control">
+    </div>
+
+    <div class="form-group">
+      <label>Tipo de cuenta</label>
+      <select id="tipoCuenta" class="form-control">
+        <option value="">Seleccione tipo</option>
+        <option>Cuenta Corriente</option>
+        <option>Cuenta Vista</option>
+        <option>Cuenta de Ahorro</option>
+      </select>
+    </div>
+
+  </div>
+
+  <!-- Monto -->
+  <div class="form-group">
+    <label>Monto a enviar</label>
+    <input type="number" id="monto" class="form-control">
+  </div>
+
+  <button id="btnEnviar" class="btn btn-warning btn-sm btn-block mb-2">
+    Enviar Dinero
+  </button>
+
+  <a href="menu.html" class="btn btn-secondary btn-sm btn-block">
+    Volver al menú
+  </a>
+</div>
+
+<!-- jQuery -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<!-- Librería jQuery autocompletado -->
+<script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+
+<script>
+function obtenerContactos() {
+  return JSON.parse(localStorage.getItem("contactos")) || [];
+}
+
+function guardarContacto(contacto) {
+  let contactos = obtenerContactos();
+  contactos.push(contacto);
+  localStorage.setItem("contactos", JSON.stringify(contactos));
+}
+
+function activarAutocomplete() {
+  let contactos = obtenerContactos();
+  let nombres = contactos.map(c => c.nombre);
+
+  $("#buscarContacto").autocomplete({
+    source: nombres,
+    select: function(event, ui) {
+      cargarContacto(ui.item.value);
+    }
+  });
+}
+
+function cargarContacto(nombre) {
+  let contactos = obtenerContactos();
+  const contacto = contactos.find(c => c.nombre === nombre);
+
+  if (contacto) {
+    $("#nombre").val(contacto.nombre);
+    $("#rut").val(contacto.rut);
+    $("#banco").val(contacto.banco);
+    $("#tipoCuenta").val(contacto.tipoCuenta);
+    $("#formContacto").slideDown();
+  }
+}
+
+$(document).ready(function(){
+
+  activarAutocomplete();
+
+  $("#btnNuevoContacto").click(function(){
+    $("#formContacto").slideDown();
+  });
+
+  $("#btnEnviar").click(function(){
+
+    const nombre = $("#nombre").val();
+    const rut = $("#rut").val();
+    const banco = $("#banco").val();
+    const tipoCuenta = $("#tipoCuenta").val();
+    const monto = Number($("#monto").val());
+
+    if (!nombre || !rut || !banco || !tipoCuenta || monto <= 0) {
+      alert("Completa todos los datos");
+      return;
+    }
+
+    let saldo = Number(localStorage.getItem("saldo"));
+
+    if (monto > saldo) {
+      alert("Saldo insuficiente");
+      return;
+    }
+
+    saldo -= monto;
+    localStorage.setItem("saldo", saldo);
+
+    // Guardar movimiento
+    let movimientos = JSON.parse(localStorage.getItem("movimientos")) || [];
+
+    movimientos.unshift({
+      tipo: "Envío",
+      detalle: `Envío a ${nombre} - ${banco}`,
+      monto: monto,
+      fecha: new Date().toLocaleString()
+    });
+
+    localStorage.setItem("movimientos", JSON.stringify(movimientos));
+
+    // Preguntar si desea guardar contacto
+    let contactos = obtenerContactos();
+    const existe = contactos.some(c => c.nombre === nombre);
+
+    if (!existe) {
+      const guardar = confirm("¿Desea guardar este contacto?");
+
+      if (guardar) {
+        guardarContacto({ nombre, rut, banco, tipoCuenta });
+        alert("Contacto guardado correctamente");
+      }
+    }
+
+    alert("Transferencia realizada con éxito");
+    window.location.href = "menu.html";
+  });
+
+});
+</script>
+
+</body>
+</html>
